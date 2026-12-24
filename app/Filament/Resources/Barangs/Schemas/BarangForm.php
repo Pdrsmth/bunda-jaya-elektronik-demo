@@ -6,6 +6,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
+use Filament\Forms\Components\FileUpload;
 
 /**
  * Form barang.
@@ -73,6 +74,16 @@ class BarangForm
                     ->minValue(0)
                     ->required()
                     ->default(1),
+
+                FileUpload::make('foto')
+                    ->label('Foto Barang')
+                    ->image()
+                    ->disk('public')
+                    ->directory('barang')
+                    ->visibility('public')
+                    ->maxSize(2048)
+                    ->helperText('Foto tampil di web resmi, tidak tampil di POS.')
+                    ->columnSpanFull(),
                 Textarea::make('deskripsi')
                     ->label('Deskripsi')
                     ->columnSpanFull(),

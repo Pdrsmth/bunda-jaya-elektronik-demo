@@ -19,6 +19,7 @@ class Barang extends Model
         'kode', 'nama', 'kategori_id', 'merek_id', 'satuan',
         'harga_beli', 'harga_jual', 'stok', 'stok_minimum',
         'deskripsi',
+        'foto',
     ];
 
     // Tipe data kolom saat dibaca ke PHP.
